@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from answer.models import  Answer
 from rest_framework.generics import CreateAPIView,ListAPIView,UpdateAPIView
 from answer.models import Answer
@@ -13,6 +13,19 @@ class AnswerCreateView(CreateAPIView):
     serializer_class=AnswerSerializer
     queryset=Answer.objects.all()
 
+    def perform_create(self, serializer):
+        submission_id = self.kwargs.get('pk')
+        submission = get_object_or_404(
+
+                        Submission,id=submission_id)
+
+        answer = Answer.objects.create(
+             submission=submission,
+                         # other required fields
+                         )
+        serializer.save(submission_id=submission_id)
+
+    
 
 
 class AnswerListView(ListAPIView):
