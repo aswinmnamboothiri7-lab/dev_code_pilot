@@ -11,7 +11,7 @@ class AnswerCreateView(CreateAPIView):
     authentication_classes=[authentication.TokenAuthentication]
     permission_classes=[AdminOnly]
     serializer_class=AnswerSerializer
-    queryset=Answer.objects.all()
+    queryset=Submission.objects.all()
 
     def perform_create(self, serializer):
         submission_id = self.kwargs.get('pk')
