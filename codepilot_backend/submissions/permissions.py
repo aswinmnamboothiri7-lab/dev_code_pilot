@@ -9,16 +9,6 @@ class OwnerOnly(BasePermission):
         return request.user==obj.student
 
 
-
-
-# class SubmissionAdminOnly(BasePermission):
-
-#     def has_object_permission(self, request, view, obj):
-
-#         return request.user == obj.assessment.creator
-
-
-
 class SubmissionAdminOnly(BasePermission):
 
     def has_object_permission(self, request, view, obj):
