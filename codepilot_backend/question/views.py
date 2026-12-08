@@ -15,6 +15,8 @@ class QuestionListCreateView(ListCreateAPIView):
 
     serializer_class = QuestionSerializers
 
+
+
     def get_queryset(self):
         return Question.objects.filter(
             assessment_id=self.kwargs['pk']

@@ -9,4 +9,4 @@ class AnswerSerializer(serializers.ModelSerializer):
 
         fields="__all__"
 
-        read_only_fields=["id","submission","question","awarded_marks","feedback"]
+        read_only_fields=["id","submission","question","feedback"]
