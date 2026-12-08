@@ -24,7 +24,7 @@ Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 # api call for update assessment
 ###
-PATCH http://127.0.0.1:8000/assessments/exam/1/
+PATCH http://127.0.0.1:8000/assessments/exam/2/
 Content-Type: application/json
 Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
@@ -34,6 +34,6 @@ Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 # api call for Admin publish an assessment
 ###
-POST http://127.0.0.1:8000/assessments/exam/1/publish/
+POST http://127.0.0.1:8000/assessments/exam/2/publish/
 Content-Type: application/json
 Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
