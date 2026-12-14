@@ -21,29 +21,6 @@ from submissions.permissions import SubmissionAdminOnly
 from rest_framework.response import Response
 
 
-
-# class SubmissionCreateView(CreateAPIView):
-
-#     serializer_class = SubmissionSerializer
-
-#     authentication_classes = [authentication.TokenAuthentication]
-
-#     # permission_classes = [permissions.IsAuthenticated]
-#     permission_classes=[OwnerOnly]
-
-#     def perform_create(self, serializer):
-
-#         # assessment_id = self.request.data.get('assessment')
-
-#         # assessment = Assessment.objects.get(id=assessment_id)
-
-#         # serializer.save(
-#         #     student=self.request.user,
-#         #     assessment=assessment
-#         # )
-#         return serializer.save(student=self.request.user)
-
-
 class SubmissionCreateView(CreateAPIView):
 
     serializer_class = SubmissionSerializer
@@ -146,7 +123,7 @@ class SubmissionEvaluateView(RetrieveAPIView):
     permission_classes = [SubmissionAdminOnly]
 
     def post(self, request, pk):
-
+        
        
             submission = get_object_or_404(Submission,id=pk)
             self.check_object_permissions(request, submission)
